@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OrangeShop</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#home">
+        <span class="logo-dot"></span>
+        <span>Orange<span class="accent">Shop</span></span>
+      </a>
+
+      <nav class="links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="nav-right">
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">☾</button>
+
+        <button class="cart-pill" id="openCartBtn" type="button" title="Open cart">
+          <span>Cart</span>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="chip">Fast • Modern • Simple</div>
+          <h1>Welcome to <span class="accent">OrangeShop</span></h1>
+          <p>
+            A general shop platform with different categories — find products you like, add them to your cart,
+            and checkout in seconds.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#products">Explore Products</a>
+            <button class="btn ghost" id="openCartBtn2" type="button">Open Cart</button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="stat-num">15</div>
+              <div class="stat-label">Products</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">5</div>
+              <div class="stat-label">Categories</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num" id="heroCartCount">0</div>
+              <div class="stat-label">In Cart</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-card">
+            <div class="hero-card-top">
+              <div class="pulse"></div>
+              <div class="hero-card-title">Trending Picks</div>
+            </div>
+            <div class="hero-card-body" id="featuredGrid"></div>
+            <div class="hero-card-bottom">
+              <a class="btn small primary" href="#products">Shop Now</a>
+              <button class="btn small ghost" id="openCartBtn3" type="button">View Cart</button>
+            </div>
+          </div>
+          <div class="glow"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Products</h2>
+            <p>Add items to cart and manage them in the cart window.</p>
+          </div>
+
+          <div class="controls">
+            <div class="input-wrap">
+              <span class="input-icon">⌕</span>
+              <input id="searchInput" type="text" placeholder="Search products..." />
+            </div>
+
+            <select id="sortSelect" class="select">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+              <option value="name-asc">Name: A → Z</option>
+            </select>
+
+            <button class="btn ghost" id="clearFiltersBtn" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div class="filters-row">
+          <div class="filter-pills" id="categoryPills"></div>
+          <div class="mini-note" id="resultsNote"></div>
+        </div>
+
+        <div class="grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <section id="categories" class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Categories</h2>
+            <p>Click a category to filter products instantly.</p>
+          </div>
+        </div>
+
+        <div class="cat-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>About / Contact</h2>
+            <p>OrangeShop helps you browse products by categories and shop easily.</p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <h3>About OrangeShop</h3>
+            <p>
+              OrangeShop is a general shop platform with different categories like technology, daily products,
+              home accessories, and clothes.
+            </p>
+            <div class="about-bullets">
+              <div class="bullet">✅ Modern UI</div>
+              <div class="bullet">✅ Easy cart & checkout</div>
+              <div class="bullet">✅ Categories filtering</div>
+              <div class="bullet">✅ Fast shopping flow</div>
+            </div>
+          </div>
+
+          <form class="contact-card" id="contactForm">
+            <h3>Contact</h3>
+            <div class="field">
+              <label for="cEmail">Email</label>
+              <input id="cEmail" type="email" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="cMsg">Message</label>
+              <textarea id="cMsg" rows="5" placeholder="Write your message..." required></textarea>
+            </div>
+            <button class="btn primary" type="submit">Send Message</button>
+            <div class="muted small-text">Demo message only.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> OrangeShop</div>
+      <div class="muted">All rights reserved</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- CART MODAL -->
+  <div class="modal" id="cartModal" aria-hidden="true">
+    <div class="modal-backdrop" id="cartBackdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Cart">
+      <div class="modal-head">
+        <div class="modal-title">Your Cart</div>
+        <button class="icon-btn" id="closeCartBtn" aria-label="Close cart" type="button">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="cart-items" id="cartItems"></div>
+
+        <div class="summary-card compact">
+          <div class="summary-title">Order Summary</div>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="subtotal">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span id="shipping">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Tax</span>
+            <span id="tax">$0.00</span>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-row total">
+            <span>Total</span>
+            <span id="total">$0.00</span>
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn ghost" id="emptyCartBtn" type="button">Empty Cart</button>
+            <button class="btn primary" id="goCheckoutBtn" type="button">Go to Checkout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal-backdrop" id="checkoutBackdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Checkout">
+      <div class="modal-head">
+        <div class="modal-title">Checkout</div>
+        <button class="icon-btn" id="closeCheckoutBtn" aria-label="Close checkout" type="button">✕</button>
+      </div>
+
+      <form class="checkout-form" id="checkoutForm">
+        <div class="field">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" type="text" placeholder="Your name" required />
+        </div>
+
+        <div class="field">
+          <label for="cardNumber">Card Number</label>
+          <input id="cardNumber" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" required />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="expDate">Expiry</label>
+            <input id="expDate" inputmode="numeric" maxlength="5" placeholder="MM/YY" required />
+          </div>
+          <div class="field">
+            <label for="cvv">CVV</label>
+            <input id="cvv" inputmode="numeric" maxlength="4" placeholder="123" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="address">Address</label>
+          <input id="address" type="text" placeholder="Street, City" required />
+        </div>
+
+        <button class="btn primary full" type="submit">Complete Checkout</button>
+        <div class="muted small-text">After success, the cart will be cleared.</div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
